@@ -1,0 +1,34 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: 'Nue';
+  src: url('fonts/HelveticaNeueLight.otf') format('opentype');
+  font-weight: 500; /* optional */
+  font-style: normal;
+}
+
+
+*{
+  /* margin: 0; */
+  /* padding: 0; */
+  box-sizing: border-box;
+  font-family: 'Nue';
+}
+
+.gradient-text {
+  background: linear-gradient(90deg, #9e9e9e, #ffffff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: transparent;
+}
+
+@keyframes scroll {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-50%); }
+}
+
+.animate-scroll {
+  animation: scroll 20s linear infinite;
+}
+
