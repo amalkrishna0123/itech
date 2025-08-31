@@ -1,8 +1,6 @@
 import React, { useEffect, useRef } from 'react';
-
-// GSAP will be loaded from CDN
-const gsap = window.gsap;
-const ScrollTrigger = window.ScrollTrigger;
+import { motion, useScroll, useTransform } from 'framer-motion';
+import DotGrid from '../Animations/DotGrid';
 
 const ScrollAnimationComponent = () => {
   const sectionRef = useRef(null);
@@ -17,60 +15,16 @@ const ScrollAnimationComponent = () => {
     'https://images.unsplash.com/photo-1553484771-cc0d9b8c2b33?w=400&h=400&fit=crop'
   ];
 
-  useEffect(() => {
-    const section = sectionRef.current;
-    const title = titleRef.current;
-    const imageElements = imagesRef.current;
+  // Use Framer Motion's scroll utilities
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start start", "end start"]
+  });
 
-    // Set initial states for images
-    gsap.set(imageElements, {
-      opacity: 0,
-      scale: 0,
-      transformOrigin: "center center"
-    });
-
-    // Create timeline
-    const tl = gsap.timeline({
-      scrollTrigger: {
-        trigger: section,
-        start: "top top",
-        end: "+=200%",
-        scrub: 1,
-        pin: true,
-        anticipatePin: 1,
-        onUpdate: (self) => {
-          const progress = self.progress;
-          
-          // After first 20% of scroll (first second equivalent), animate images
-          if (progress > 0.2) {
-            const imageProgress = (progress - 0.2) / 0.4; // Normalize for image animation
-            
-            imageElements.forEach((img, index) => {
-              gsap.to(img, {
-                opacity: Math.min(1, imageProgress * 2),
-                scale: Math.min(1, imageProgress * 2),
-                x: index === 0 || index === 2 ? `${(1 - imageProgress) * (index === 0 ? -200 : -200)}px` : 
-                   index === 1 || index === 3 ? `${(1 - imageProgress) * (index === 1 ? 200 : 200)}px` : 0,
-                y: index === 0 || index === 1 ? `${(1 - imageProgress) * (index === 0 ? -200 : -200)}px` : 
-                   index === 2 || index === 3 ? `${(1 - imageProgress) * (index === 2 ? 200 : 200)}px` : 0,
-                duration: 0.3,
-                ease: "power3.out"
-              });
-            });
-          }
-          
-          // Animate title size throughout the scroll
-          const fontSize = 144 - (progress * 72); // From 9xl (144px) to 6xl (72px)
-          title.style.fontSize = `${fontSize}px`;
-        }
-      }
-    });
-
-    // Cleanup
-    return () => {
-      ScrollTrigger.getAll().forEach(trigger => trigger.kill());
-    };
-  }, []);
+  // Transform scroll progress to animation values
+  const titleFontSize = useTransform(scrollYProgress, [0, 1], [144, 72]); // From 9xl to 6xl
+  const imageOpacity = useTransform(scrollYProgress, [0.2, 0.6], [0, 1]);
+  const imageScale = useTransform(scrollYProgress, [0.2, 0.6], [0, 1]);
 
   return (
     <div className="relative">
@@ -88,13 +42,13 @@ const ScrollAnimationComponent = () => {
         </div>
         <div className="relative z-10">
           <div>
-            <h1 
+            <motion.h1 
               ref={titleRef}
               className="text-center text-white font-semibold leading-none"
-              style={{ fontSize: '144px' }}
+              style={{ fontSize: titleFontSize }}
             >
               Grow with <span className="block">purpose</span>
-            </h1>
+            </motion.h1>
           </div>
 
           {/* Absolute images */}
@@ -109,16 +63,23 @@ const ScrollAnimationComponent = () => {
               
               return (
                 <li key={index}>
-                  <div 
+                  <motion.div 
                     ref={el => imagesRef.current[index] = el}
                     className={`absolute ${positions[index]} w-[300px] h-[300px] overflow-hidden rounded-3xl shadow-[0px_2px_3px_-1px_rgba(0,0,0,0.1),0px_1px_0px_0px_rgba(25,28,33,0.02),0px_0px_0px_1px_rgba(25,28,33,0.08)]`}
+                    style={{
+                      opacity: imageOpacity,
+                      scale: imageScale
+                    }}
+                    initial={{ opacity: 0, scale: 0 }}
+                    whileInView={{ opacity: 1, scale: 1 }}
+                    transition={{ duration: 0.8, delay: index * 0.2 }}
                   >
                     <img 
                       src={src} 
                       alt={`Image ${index + 1}`} 
                       className="w-full h-full object-cover"
                     />
-                  </div>
+                  </motion.div>
                 </li>
               );
             })}

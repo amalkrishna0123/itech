@@ -1,51 +1,42 @@
 import React from 'react'
 import { 
-  AiOutlineHome,
-  AiOutlineInfoCircle,
-  AiOutlineSetting,
-  AiOutlinePhone,
-  AiOutlineMail,
-  AiOutlineUser,
-  AiOutlineGlobal
-} from 'react-icons/ai'
-import { 
-  FaInstagram,
-  FaWhatsapp,
-  FaLinkedin,
-  FaFacebook,
-  FaCode,
-  FaMobileAlt,
-  FaMapMarkerAlt
-} from 'react-icons/fa'
-import { 
-  MdTrendingUp,
-  MdShare
-} from 'react-icons/md'
+  FiHome,
+  FiInfo,
+  FiSettings,
+  FiPhone,
+  FiMail,
+  FiUser,
+  FiGlobe,
+  FiInstagram,
+  FiTrendingUp,
+  FiShare,
+  FiMapPin,
+  FiClock
+} from 'react-icons/fi'
 import CircularText from '../ScrollAnimation.jsx/CircularText'
 
 
 const Footer = () => {
   const navigationItems = [
-    { name: 'Home', icon: AiOutlineHome },
-    { name: 'About', icon: AiOutlineInfoCircle },
-    { name: 'Services', icon: AiOutlineSetting },
-    { name: 'Contact', icon: AiOutlinePhone }
+    { name: 'Home', icon: FiHome },
+    { name: 'About', icon: FiInfo },
+    { name: 'Services', icon: FiSettings },
+    { name: 'Contact', icon: FiPhone }
   ]
 
   const services = [
-    { name: 'Web Development', icon: FaCode },
-    { name: 'Mobile Development', icon: FaMobileAlt },
-    { name: 'Digital Marketing', icon: MdTrendingUp },
-    { name: 'Social Media Management', icon: MdShare },
-    { name: 'UI/UX Design', icon: AiOutlineUser },
-    { name: 'SEO Optimization', icon: AiOutlineGlobal }
+    { name: 'Social Media Marketing', icon: FiShare },
+    { name: 'Ad Boosting & Campaigns', icon: FiTrendingUp },
+    { name: 'Content Creation', icon: FiUser },
+    { name: 'Influencer Marketing', icon: FiUser },
+    { name: 'Analytics & Reporting', icon: FiGlobe }
   ]
 
   const socialLinks = [
-    { name: 'Instagram', icon: FaInstagram, color: 'hover:text-pink-400' },
-    { name: 'WhatsApp', icon: FaWhatsapp, color: 'hover:text-green-400' },
-    { name: 'LinkedIn', icon: FaLinkedin, color: 'hover:text-blue-400' },
-    { name: 'Facebook', icon: FaFacebook, color: 'hover:text-blue-600' }
+    { name: 'Instagram', icon: FiInstagram, color: 'hover:text-pink-400' },
+    { name: 'WhatsApp', icon: FiPhone, color: 'hover:text-green-400' },
+    { name: 'LinkedIn', icon: FiGlobe, color: 'hover:text-blue-400' },
+    { name: 'Facebook', icon: FiShare, color: 'hover:text-blue-600' }
   ]
 
   return (
@@ -54,7 +45,7 @@ const Footer = () => {
         <div className="w-full px-6 max-w-[1400px] mx-auto">
           {/* Header Section */}
           <div className="md:flex md:justify-between items-center w-full mb-16">
-            <div className="text-7xl text-white font-semibold">Let's Connect with us</div>
+            <div className="text-6xl md:text-7xl text-white font-semibold">Let's Connect with us</div>
             <div className="flex justify-center md:justify-end">
               <CircularText
                 text="ITECHDIGISERVICES"
@@ -71,12 +62,12 @@ const Footer = () => {
             {/* Logo and Company Info */}
             <div className="space-y-6">
               <div className="text-2xl font-bold text-white mb-4">
-                ITech Digiservices
+                Itech DigiServices
               </div>
               
               <div className="space-y-3 text-gray-300">
                 <div className="flex items-start gap-3 group cursor-pointer">
-                  <FaMapMarkerAlt className="w-5 h-5 mt-1 flex-shrink-0 group-hover:text-blue-400 transition-colors duration-300" />
+                  <FiMapPin className="w-5 h-5 mt-1 flex-shrink-0 group-hover:text-[#00B8D9] transition-colors duration-300" />
                   <span className="text-sm group-hover:text-white transition-colors duration-300">
                     123 Tech Street,<br />
                     Digital City, DC 12345
@@ -84,14 +75,14 @@ const Footer = () => {
                 </div>
                 
                 <div className="flex items-center gap-3 group cursor-pointer hover:scale-105 transition-transform duration-300">
-                  <AiOutlineMail className="w-5 h-5 group-hover:text-blue-400 transition-colors duration-300" />
+                  <FiMail className="w-5 h-5 group-hover:text-[#00B8D9] transition-colors duration-300" />
                   <span className="text-sm group-hover:text-white transition-colors duration-300">
                     info@itechdigiservices.com
                   </span>
                 </div>
                 
                 <div className="flex items-center gap-3 group cursor-pointer hover:scale-105 transition-transform duration-300">
-                  <AiOutlinePhone className="w-5 h-5 group-hover:text-blue-400 transition-colors duration-300" />
+                  <FiPhone className="w-5 h-5 group-hover:text-[#00B8D9] transition-colors duration-300" />
                   <span className="text-sm group-hover:text-white transition-colors duration-300">
                     +1 (555) 123-4567
                   </span>
@@ -105,7 +96,7 @@ const Footer = () => {
                   return (
                     <div
                       key={index}
-                      className={`p-3 bg-gray-800 rounded-full cursor-pointer hover:scale-110 transition-all duration-300 ${social.color} hover:bg-gray-700`}
+                      className={`p-3 bg-white/10 backdrop-blur-lg rounded-full cursor-pointer hover:scale-110 transition-all duration-300 ${social.color} hover:bg-white/20 border border-white/20`}
                     >
                       <IconComponent className="w-5 h-5" />
                     </div>
@@ -125,7 +116,7 @@ const Footer = () => {
                       key={index}
                       className="flex items-center gap-3 cursor-pointer group hover:scale-105 transition-all duration-300"
                     >
-                      <IconComponent className="w-5 h-5 text-gray-400 group-hover:text-blue-400 transition-colors duration-300" />
+                      <IconComponent className="w-5 h-5 text-gray-400 group-hover:text-[#00B8D9] transition-colors duration-300" />
                       <span className="text-gray-300 group-hover:text-white transition-colors duration-300 text-sm">
                         {item.name}
                       </span>
@@ -146,7 +137,7 @@ const Footer = () => {
                       key={index}
                       className="flex items-center gap-3 cursor-pointer group hover:scale-105 transition-all duration-300"
                     >
-                      <IconComponent className="w-5 h-5 text-gray-400 group-hover:text-green-400 transition-colors duration-300" />
+                      <IconComponent className="w-5 h-5 text-gray-400 group-hover:text-[#FF7043] transition-colors duration-300" />
                       <span className="text-gray-300 group-hover:text-white transition-colors duration-300 text-sm">
                         {service.name}
                       </span>
@@ -167,9 +158,9 @@ const Footer = () => {
                 <input
                   type="email"
                   placeholder="Your email address"
-                  className="w-full px-4 py-3 bg-gray-800 text-white rounded-lg border border-gray-700 focus:border-blue-400 focus:outline-none transition-colors duration-300 text-sm"
+                  className="w-full px-4 py-3 bg-white/10 backdrop-blur-lg text-white rounded-xl border border-white/20 focus:border-[#00B8D9] focus:outline-none transition-colors duration-300 text-sm"
                 />
-                <button className="w-full bg-blue-600 hover:bg-blue-700 text-white px-4 py-3 rounded-lg font-medium transition-all duration-300 hover:scale-105 text-sm">
+                <button className="w-full bg-gradient-to-r from-[#00B8D9] to-[#1F3C88] hover:from-[#FF7043] hover:to-[#6A1B9A] text-white px-4 py-3 rounded-xl font-medium transition-all duration-300 hover:scale-105 text-sm">
                   Subscribe Now
                 </button>
               </div>
@@ -187,10 +178,10 @@ const Footer = () => {
           </div>
 
           {/* Bottom Section */}
-          <div className="mt-16 pt-8 border-t border-gray-800">
+          <div className="mt-16 pt-8 border-t border-white/20">
             <div className="flex flex-col md:flex-row justify-between items-center gap-4">
               <div className="text-gray-400 text-sm">
-                © 2025 iTech Digital Services. All rights reserved.
+                © 2025 Itech DigiServices. All rights reserved.
               </div>
               <div className="flex gap-6 text-sm">
                 <a href="#" className="text-gray-400 hover:text-white transition-colors duration-300 hover:scale-105 transform">
