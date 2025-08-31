@@ -41,12 +41,12 @@ const Footer = () => {
 
   return (
     <div>
-      <section className="pb-16 h-full bg-[#000000] flex flex-col justify-center items-center w-full">
+      <section className="pb-16 h-full flex flex-col justify-center items-center w-full">
         <div className="w-full px-6 max-w-[1400px] mx-auto">
           {/* Header Section */}
-          <div className="md:flex md:justify-between items-center w-full mb-16">
+          <div className="md:flex grid grid-cols-1 place-content-start md:justify-between items-center w-full mb-16">
             <div className="text-6xl md:text-7xl text-white font-semibold">Let's Connect with us</div>
-            <div className="flex justify-center md:justify-end">
+            <div className="flex mt-5 md:mt-0 mr-auto md:mr-0 justify-start md:justify-end">
               <CircularText
                 text="ITECHDIGISERVICES"
                 onHover="speedUp"

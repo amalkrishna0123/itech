@@ -20,14 +20,14 @@ const LogoloopImporting = () => {
         pauseOnHover
         scaleOnHover
         fadeOut
-        fadeOutColor="#151515"
+        fadeOutColor="#FCF8DD"
         rounded="full"
         bgColor="#ffffff0e" // blue-600
-        textColor="white"
+        textColor="black"
         padding="10px 30px"
         showNames={true}
         namePosition="right"
-        nameColor="white"
+        nameColor="black"
         ariaLabel="Technology partners"
       />
     </div>
